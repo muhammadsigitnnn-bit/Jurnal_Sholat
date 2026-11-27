@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Jurnal Sholat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="topbar">
+    <div>
+      <h1>Al-Qur'an Indonesia</h1>
+      <p id="tanggal" class="sub"></p>
+    </div>
+    <div class="top-actions">
+      <button id="btnTema" class="chip" title="Ganti tema">🌓 Otomatis</button>
+      <button id="btnLokasi" class="chip" title="Perbarui lokasi">📍 <span id="namaLokasi">Jakarta</span></button>
+    </div>
+  </header>
+  <main>
+    <!-- JADWAL SHOLAT -->
+    <section id="jadwal" class="page active">
+      <div class="hero">
+        <p class="hero-label">Sholat berikutnya</p>
+        <h2 id="nextName">--</h2>
+        <p id="nextTime" class="hero-time">--:--</p>
+        <p id="countdown" class="hero-count">memuat…</p>
+      </div>
+
+      <div class="adzan-bar">
+        <button id="btnAdzan" class="btn-small">🔕 Adzan: Mati</button>
+        <button id="btnTesAdzan" class="btn-small">▶ Tes</button>
+        <button id="btnTesSubuh" class="btn-small">▶ Tes Subuh</button>
+        <button id="btnStopAdzan" class="btn-small stop" hidden>⏹ Hentikan</button>
+      </div>
+      <audio id="audioAdzan" src="adzan.mp3" preload="auto"></audio>
+      <audio id="audioAdzanSubuh" src="adzan-subuh.mp3" preload="auto"></audio>
+
+      <ul id="listJadwal" class="card-list"></ul>
+      <p class="note">Sumber: Aladhan API (metode Kemenag RI). Waktu mengikuti zona waktu lokasi Anda.</p>
+    </section>
+
+    <!-- QURAN -->
+    <section id="quran" class="page">
+      <input id="cariSurat" class="search" type="search" placeholder="Cari surat (mis. Ikhlas, 112)…" />
+      <ul id="listSurat" class="card-list"></ul>
+      <div id="statusSurat" class="note">Memuat daftar surat…</div>
+    </section>
+
+    <!-- DOA -->
+    <section id="doa" class="page">
+      <div class="seg">
+        <button class="seg-btn active" data-kat="harian">Doa Harian</button>
+        <button class="seg-btn" data-kat="sholat">Doa Sholat</button>
+      </div>
+      <ul id="listDoa" class="accordion"></ul>
+    </section>
+
+    <!-- KIBLAT -->
+    <section id="kiblat" class="page">
+      <div class="compass-wrap">
+        <div class="compass" id="compass">
+          <div class="dial" id="dial">
+            <span class="n">U</span><span class="e">T</span><span class="s">S</span><span class="w">B</span>
+            <div class="qibla-arrow" id="qiblaArrow"><i>🕋</i></div>
+          </div>
+          <div class="center-dot"></div>
+        </div>
+        <h2 id="derajat">--°</h2>
+        <p class="sub" id="infoKiblat">Arah kiblat dari lokasi Anda (dihitung dari utara sejati).</p>
+        <button id="btnKompas" class="btn">Aktifkan Kompas</button>
+        <p class="note">Letakkan HP mendatar dan jauhi benda logam/magnet. Ikon 🕋 menunjuk ke arah Ka'bah. Putar HP sampai ikon berada tepat di atas.</p>
+      </div>
+    </section>
+
+    <!-- JURNAL SHOLAT -->
+    <section id="jurnal" class="page">
+      <div class="j-nav">
+        <button id="jPrev" class="j-arrow" aria-label="Hari sebelumnya">‹</button>
+        <div class="j-tgl">
+          <b id="jTanggal">Hari ini</b>
+          <small id="jProgress">0 / 5 sholat</small>
+        </div>
+        <button id="jNext" class="j-arrow" aria-label="Hari berikutnya">›</button>
+      </div>
+      <div class="j-bar"><div id="jBarIsi"></div></div>
+
+      <ul id="jList" class="card-list"></ul>
+
+      <textarea id="jCatatan" class="j-note" rows="3" placeholder="Catatan hari ini (mis. syukur, target, evaluasi)…"></textarea>
+
+      <div class="j-stats">
+        <div><b id="jStreak">0</b><small>hari beruntun lengkap</small></div>
+        <div><b id="jTotal">0</b><small>sholat 7 hari terakhir</small></div>
+      </div>
+
+      <h3 class="j-judul">7 hari terakhir</h3>
+      <div id="jMinggu" class="j-minggu"></div>
+    </section>
+  </main>
+
+  <!-- DETAIL SURAT -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <button id="tutup" class="icon-btn" aria-label="Tutup">←</button>
+        <div>
+          <h3 id="mJudul"></h3>
+          <p id="mSub" class="sub"></p>
+        </div>
+      </div>
+      <div id="mIsi" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MENU BAWAH -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="jadwal"><span>🕌</span>Jadwal</button>
+    <button class="nav-btn" data-page="quran"><span>📖</span>Qur'an</button>
+    <button class="nav-btn" data-page="doa"><span>🤲</span>Doa</button>
+    <button class="nav-btn" data-page="kiblat"><span>🧭</span>Kiblat</button>
+    <button class="nav-btn" data-page="jurnal"><span>📝</span>Jurnal</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+:root {
+  --bg: #f3f7f6;
+  --card: #ffffff;
+  --text: #12302c;
+  --muted: #5f7a76;
+  --primary: #0f766e;
+  --primary-soft: #d9f0ec;
+  --border: #dbe7e4;
+  --accent: #d4a017;
+  --shadow: 0 2px 10px rgba(15, 118, 110, .08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1615;
+    --card: #14221f;
+    --text: #e6f2ef;
+    --muted: #8fb0aa;
+    --primary: #2dd4bf;
+    --primary-soft: #173b36;
+    --border: #243a36;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 14px;
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  color: #fff;
+}
+.topbar h1 { font-size: 1.15rem; }
+.topbar .sub { color: #cdeee9; font-size: .78rem; margin-top: 2px; }
+.chip {
+  border: 0; background: rgba(255,255,255,.18); color: #fff;
+  padding: 7px 12px; border-radius: 999px; font-size: .8rem; cursor: pointer;
+  max-width: 48%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+.page { display: none; }
+.page.active { display: block; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.sub { color: var(--muted); font-size: .85rem; }
+.note { color: var(--muted); font-size: .78rem; margin: 14px 4px; line-height: 1.5; text-align: center; }
+
+/* Hero jadwal */
+.hero {
+  text-align: center; color: #fff; padding: 22px 16px; border-radius: 20px;
+  background: linear-gradient(135deg, #0f766e, #134e4a);
+  margin-bottom: 16px;
+}
+.hero-label { font-size: .8rem; opacity: .85; }
+.hero h2 { font-size: 1.8rem; margin: 4px 0; }
+.hero-time { font-size: 2.4rem; font-weight: 700; letter-spacing: 1px; }
+.hero-count { margin-top: 6px; font-size: .9rem; opacity: .9; }
+
+/* List kartu */
+.card-list { list-style: none; display: grid; gap: 10px; }
+.card-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 16px; box-shadow: var(--shadow);
+}
+.card-list li.now { border-color: var(--primary); background: var(--primary-soft); }
+.card-list li .time { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+#listSurat li { cursor: pointer; }
+#listSurat li:active { transform: scale(.99); }
+.no {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--primary); border-radius: 10px; font-weight: 700; font-size: .9rem;
+}
+.s-info { flex: 1; min-width: 0; }
+.s-info b { display: block; }
+.s-info small { color: var(--muted); }
+.s-ar { font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif; font-size: 1.5rem; color: var(--primary); }
+
+.search {
+  width: 100%; padding: 12px 16px; margin-bottom: 14px; font-size: 1rem;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--text); outline: none;
+}
+.search:focus { border-color: var(--primary); }
+
+/* Segmen */
+.seg { display: flex; background: var(--primary-soft); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+.seg-btn { flex: 1; border: 0; background: transparent; padding: 10px; border-radius: 9px; font-weight: 600; color: var(--muted); cursor: pointer; font-size: .95rem; }
+.seg-btn.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow); }
+
+/* Akordeon doa */
+.accordion { list-style: none; display: grid; gap: 10px; }
+.acc-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.acc-head {
+  width: 100%; text-align: left; background: none; border: 0; padding: 14px 16px;
+  font-size: 1rem; font-weight: 600; color: var(--text); cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.acc-head::after { content: "＋"; color: var(--primary); }
+.acc-item.open .acc-head::after { content: "－"; }
+.acc-body { display: none; padding: 0 16px 16px; }
+.acc-item.open .acc-body { display: block; }
+.ar {
+  font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+  font-size: 1.7rem; line-height: 2.2; text-align: right; direction: rtl; margin-bottom: 8px;
+}
+.latin { color: var(--primary); font-style: italic; font-size: .95rem; margin-bottom: 6px; line-height: 1.5; }
+.arti { color: var(--muted); font-size: .92rem; line-height: 1.6; }
+
+/* Modal surat */
+.modal { position: fixed; inset: 0; background: var(--bg); z-index: 30; display: none; overflow-y: auto; }
+.modal.show { display: block; }
+.modal-head {
+  position: sticky; top: 0; display: flex; gap: 12px; align-items: center;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  background: linear-gradient(135deg, #0f766e, #115e59); color: #fff;
+}
+.modal-head .sub { color: #cdeee9; }
+.icon-btn { background: rgba(255,255,255,.18); border: 0; color: #fff; width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+.modal-body { max-width: 640px; margin: 0 auto; padding: 16px 16px 40px; }
+.ayat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.ayat .row { display: flex; align-items: center; margin-bottom: 8px; }
+.badge { background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: .78rem; padding: 4px 10px; border-radius: 999px; }
+.bismillah { text-align: center; font-family: "Amiri", "Traditional Arabic", serif; font-size: 1.8rem; padding: 10px 0 16px; color: var(--primary); }
+
+/* Kiblat */
+.compass-wrap { text-align: center; padding-top: 6px; }
+.compass { position: relative; width: min(78vw, 300px); aspect-ratio: 1; margin: 10px auto 18px; }
+.dial {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, var(--card) 60%, var(--primary-soft));
+  border: 4px solid var(--primary); box-shadow: var(--shadow);
+  transition: transform .15s linear;
+}
+.dial span { position: absolute; font-weight: 700; color: var(--muted); }
+.dial .n { top: 8px; left: 50%; transform: translateX(-50%); color: #dc2626; }
+.dial .s { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.dial .e { right: 12px; top: 50%; transform: translateY(-50%); }
+.dial .w { left: 12px; top: 50%; transform: translateY(-50%); }
+.qibla-arrow { position: absolute; inset: 0; transform: rotate(0deg); transition: transform .15s linear; }
+.qibla-arrow::before {
+  content: ""; position: absolute; left: 50%; top: 14%; bottom: 50%; width: 4px; margin-left: -2px;
+  background: linear-gradient(to top, transparent, var(--accent)); border-radius: 4px;
+}
+.qibla-arrow i { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); font-style: normal; font-size: 1.8rem; }
+.center-dot { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px; background: var(--primary); border-radius: 50%; border: 3px solid var(--card); }
+#derajat { font-size: 2rem; color: var(--primary); }
+.btn {
+  margin-top: 14px; border: 0; background: var(--primary); color: #fff; font-size: 1rem; font-weight: 600;
+  padding: 12px 26px; border-radius: 999px; cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .btn { color: #06201c; } }
+.compass.aligned .dial { border-color: #16a34a; box-shadow: 0 0 22px rgba(22, 163, 74, .5); }
+
+/* Navigasi bawah */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex;
+  background: var(--card); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.nav-btn {
+  flex: 1; border: 0; background: none; padding: 9px 0 8px; font-size: .72rem; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+}
+.nav-btn span { font-size: 1.35rem; }
+.nav-btn.active { color: var(--primary); font-weight: 700; }
+
+
+/* Pengaturan adzan */
+.adzan-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+.btn-small {
+  border: 1px solid var(--border); background: var(--card); color: var(--text);
+  padding: 9px 16px; border-radius: 999px; font-size: .85rem; font-weight: 600; cursor: pointer;
+}
+.btn-small.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-small.stop { background: #dc2626; border-color: #dc2626; color: #fff; }
+.btn-small[hidden] { display: none; }
+
+/* Jurnal sholat */
+.j-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.j-arrow {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--card); color: var(--primary); font-size: 1.5rem; cursor: pointer;
+}
+.j-arrow:disabled { opacity: .35; cursor: default; }
+.j-tgl { text-align: center; }
+.j-tgl b { display: block; font-size: 1.05rem; }
+.j-tgl small { color: var(--muted); }
+.j-bar { height: 8px; background: var(--primary-soft); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+.j-bar div { height: 100%; width: 0; background: var(--primary); border-radius: 999px; transition: width .3s ease; }
+
+.card-list li.j-row { flex-direction: column; align-items: stretch; gap: 10px; }
+.j-row .j-head { display: flex; justify-content: space-between; align-items: center; }
+.j-row .j-head small { color: var(--muted); }
+.j-row.selesai { border-color: var(--primary); }
+.j-opsi { display: flex; gap: 8px; }
+.j-chip {
+  flex: 1; padding: 9px 4px; font-size: .82rem; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 10px;
+}
+.j-chip.aktif.jamaah { background: var(--primary); border-color: var(--primary); color: #fff; }
+.j-chip.aktif.sendiri { background: #2563eb; border-color: #2563eb; color: #fff; }
+.j-chip.aktif.qadha { background: #d97706; border-color: #d97706; color: #fff; }
+
+.j-note {
+  width: 100%; margin-top: 14px; padding: 12px 14px; font: inherit; resize: vertical;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--text); outline: none;
+}
+.j-note:focus { border-color: var(--primary); }
+.j-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.j-stats div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+.j-stats b { display: block; font-size: 1.7rem; color: var(--primary); }
+.j-stats small { color: var(--muted); font-size: .78rem; }
+.j-judul { margin: 20px 0 10px; font-size: .95rem; }
+.j-minggu { display: flex; gap: 8px; align-items: flex-end; height: 110px; }
+.j-hari { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; cursor: pointer; }
+.j-hari .kolom { width: 100%; background: var(--primary-soft); border-radius: 8px; min-height: 6px; transition: height .3s ease; }
+.j-hari.penuh .kolom { background: var(--primary); }
+.j-hari.pilih small { color: var(--primary); font-weight: 700; }
+.j-hari small { font-size: .7rem; color: var(--muted); }
+
+/* Menu dropdown status sholat */
+.j-row .j-head { align-items: center; gap: 12px; }
+.j-nama b { display: block; }
+.j-nama small { color: var(--muted); }
+.j-row.buka { position: relative; z-index: 5; }
+
+.j-dd { position: relative; }
+.j-pilih {
+  display: flex; align-items: center; gap: 6px; cursor: pointer;
+  padding: 9px 14px; font-size: .85rem; font-weight: 600;
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted); border-radius: 999px;
+}
+.j-pilih span { font-size: .7rem; }
+.j-pilih.jamaah { background: var(--primary); border-color: var(--primary); color: #fff; }
+.j-pilih.sendiri { background: #2563eb; border-color: #2563eb; color: #fff; }
+.j-pilih.qadha { background: #d97706; border-color: #d97706; color: #fff; }
+
+.j-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); min-width: 180px; z-index: 10;
+  display: flex; flex-direction: column; padding: 6px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  animation: fade .15s ease;
+}
+.j-menu[hidden] { display: none; }
+.j-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 11px 12px; border: 0; background: none; border-radius: 9px;
+  font-size: .92rem; color: var(--text); cursor: pointer; text-align: left;
+}
+.j-item:hover, .j-item:active { background: var(--primary-soft); }
+.j-item.aktif { color: var(--primary); font-weight: 700; }
+.j-item i { font-style: normal; }
+.j-item.hapus { color: #dc2626; border-top: 1px solid var(--border); border-radius: 0 0 9px 9px; margin-top: 4px; }
+
+.hero {
+  background:
+    
+    url('bg-jadwal.jpg') center / cover no-repeat;
+}
+
+/* Background halaman Jadwal (hanya saat tab Jadwal aktif) */
+body:has(#jadwal.active) {
+  background:
+    linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .65)),
+    url('bg-jadwal.jpeg') center / cover no-repeat fixed;
+}
+
+/* Kartu jadwal dibuat transparan supaya gambar terlihat */
+body:has(#jadwal.active) #jadwal .card-list li {
+  background: rgba(0, 0, 0, .40);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+body:has(#jadwal.active) #jadwal .card-list li.now {
+  background: rgba(15, 118, 110, .75);
+  border-color: #2dd4bf;
+}
+body:has(#jadwal.active) #jadwal .note { color: rgba(255, 255, 255, .8); }
+body:has(#jadwal.active) #jadwal .btn-small {
+  background: rgba(0, 0, 0, .40);
+  color: #fff;
+  border-color: rgba(255, 255, 255, .25);
+}
+body:has(#jadwal.active) #jadwal .btn-small.on { background: var(--primary); }
+
+/* =========================================================
+   TEMA TERANG / GELAP (manual)
+   ========================================================= */
+.top-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.top-actions .chip { max-width: 100%; }
+
+:root[data-theme="light"] {
+  --bg: #f3f7f6;
+  --card: #ffffff;
+  --text: #12302c;
+  --muted: #5f7a76;
+  --primary: #0f766e;
+  --primary-soft: #d9f0ec;
+  --border: #dbe7e4;
+  --accent: #d4a017;
+  --shadow: 0 2px 10px rgba(15, 118, 110, .08);
+}
+:root[data-theme="dark"] {
+  --bg: #0c1615;
+  --card: #14221f;
+  --text: #e6f2ef;
+  --muted: #8fb0aa;
+  --primary: #2dd4bf;
+  --primary-soft: #173b36;
+  --border: #243a36;
+  --shadow: none;
+}
+
+/* Warna teks tombol mengikuti tema */
+:root[data-theme="light"] .btn { color: #fff; }
+:root[data-theme="dark"] .btn { color: #06201c; }
+
+/* Perpindahan tema yang halus */
+body, .card-list li, .acc-item, .ayat, .bottom-nav, .search, .j-note, .j-stats div {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+/* =========================================================
+   WARNA HEADER (bar atas) — ubah dua warna ini
+   ========================================================= */
+:root {
+  --header-1:  #0f766e;   /* warna awal gradasi */
+  --header-2: #0f766e;   /* warna akhir gradasi */
+}
+
+.topbar,
+.modal-head {
+  background: linear-gradient(135deg, var(--header-1), var(--header-2));
+}
